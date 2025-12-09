@@ -1,0 +1,4 @@
+trial,season,protocol,date,plot,total_pods,mean_pods,n_images,model_name,confidence_threshold,date_created
+trialB,seasonB,protocol3,2025-01-15 10:00:00,plot101,3,1.0,3,synthetic_model/1,0.25,2025-02-01T12:00:00.000000
+trialB,seasonB,protocol3,2025-01-15 10:00:00,plot102,6,2.0,3,synthetic_model/1,0.25,2025-02-01T12:00:00.000000
+trialB,seasonB,protocol3,2025-01-15 10:00:00,plot103,5,1.6666666666666667,3,synthetic_model/1,0.25,2025-02-01T12:00:00.000000
