@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 from typing import Iterable, Tuple
 
 import pandas as pd
@@ -31,7 +30,8 @@ def load_coco_many(
     """
     Load many COCO JSON files and concatenate images/annotations.
 
-    Assumes all files share the same categories and model info.
+    Skips any JSON files that are not COCO-style dicts with
+    'images', 'annotations', 'categories', and 'info' keys.
     """
     coco_paths = list(coco_paths)
     if not coco_paths:
@@ -42,11 +42,18 @@ def load_coco_many(
     info_list = []
     df_cat_first = None
 
+    required_keys = {"images", "annotations", "categories", "info"}
+
     for p in coco_paths:
         coco = load_coco(p)
+
+        # Skip non-dict or non-COCO JSONs
+        if not isinstance(coco, dict) or not required_keys.issubset(coco.keys()):
+            print(f"⚠️ Skipping non-COCO JSON (missing required keys): {p}")
+            continue
+
         df_images, df_ann, df_cat, info = to_dataframes(coco)
 
-        # Track source for debugging if needed
         df_images = df_images.copy()
         df_ann = df_ann.copy()
         df_images["source_coco"] = p
@@ -59,9 +66,11 @@ def load_coco_many(
         if df_cat_first is None:
             df_cat_first = df_cat
 
+    if not images_list:
+        raise ValueError("No valid COCO JSON files found in provided paths.")
+
     df_images_all = pd.concat(images_list, ignore_index=True)
     df_ann_all = pd.concat(ann_list, ignore_index=True)
 
-    # For now, we just take the first info and assume model_name/threshold consistent.
     info0 = info_list[0]
     return df_images_all, df_ann_all, df_cat_first, info0
