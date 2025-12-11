@@ -1,3 +1,6 @@
 pandas
 fsspec
 gcsfs
+fastapi
+uvicorn[standard]
+shapely
