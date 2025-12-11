@@ -15,7 +15,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the trait_extraction package code
 COPY trait_extraction/ trait_extraction/
 
-# Default entrypoint: run the pod CLI.
-# Args (like --input-dir) will be appended by whoever runs the container.
-ENTRYPOINT ["python", "-m", "trait_extraction.cli.pod_cli"]
-
+# Generic entrypoint: supply the module at runtime, e.g.
+#  python -m trait_extraction.cli.pod_cli ...
+#  python -m trait_extraction.cli.flowering_cli ...
+ENTRYPOINT ["python"]
